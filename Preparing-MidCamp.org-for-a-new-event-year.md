@@ -6,14 +6,14 @@ Each year, a combination of content entry, configuration updates and minor code 
 1. [Site information](#site-information)
 1. [Homepage](#homepage)
 1. [Menu](#menu)
-1. Pages and site content
-    1. Topic content
-    1. About
-    1. Sponsor
-    1. Sponsors
-    1. News
-    1. Organizers
-    1. Accepted Sessions
+1. [Pages and site content](#pages-and-site-content)
+    1. [Topic content](#topic-content)
+    1. [About](#about)
+    1. [Sponsor](#sponsor)
+    1. [Sponsors](#sponsors)
+    1. [News](#news)
+    1. [Organizers](#organizers)
+    1. [Accepted Sessions](#accepted-sessions)
 
 # Production content preparation 
 
