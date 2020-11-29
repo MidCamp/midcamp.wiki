@@ -73,7 +73,7 @@ The old block should be moved from its placement on `<front>` to its dedicated p
 # Menu
 
 1. Create a menu for the new event year named like `Midcamp YYYY Navigation`
-1. Set the new menu to exist on all pages, save for those with `/YYYY` paths defined for previous years
+1. Set the new menu to exist on all pages, save for those with `/YYYY` paths defined for previous years (via [Block layout](https://www.midcamp.org/admin/structure/block))
 1. Update prior year's menu to only show on paths matching `/YYYY` for that given year
 1. Update `Basic page` content type to make this new menu available in "Menu settings"
 1. Modify the `.theme` file to include relevant theme suggestions via `THEME_theme_suggestions_HOOK_alter()`
