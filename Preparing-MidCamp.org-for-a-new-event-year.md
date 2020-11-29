@@ -6,8 +6,8 @@ Each year, a combination of content entry, configuration updates and minor code 
 1. [Site information](#site-information)
 1. [Homepage](#homepage)
 1. [Menu](#menu)
-1. Topic
-1. Pages/Content
+1. Pages and site content
+    1. Topic content
     1. About
     1. Sponsor
     1. Sponsors
@@ -77,3 +77,61 @@ The old block should be moved from its placement on `<front>` to its dedicated p
 1. Update prior year's menu to only show on paths matching `/YYYY` for that given year
 1. Update `Basic page` content type to make this new menu available in "Menu settings"
 1. Modify the `.theme` file to include relevant theme suggestions via `THEME_theme_suggestions_HOOK_alter()`
+
+# Pages and site content
+
+As a general rule, ensure your content is tagged to the current `Event` taxonomy term (via `field_event`), or that its URL alias is set to begin with `/YYYY` for your given year
+
+## Topic content
+
+The `Topic` content type should be updated so that the current year's `Event` taxonomy term is set by default.  Set this at the [`/admin/structure/types/manage/topic/fields/node.topic.field_event`](https://www.midcamp.org/admin/structure/types/manage/topic/fields/node.topic.field_event) route.
+
+## About
+
+This content was [addressed above](#basic-page-content).  Once published and populated with content, this should be added to the new menu for the current event year, typically as the first top-level item.
+
+## Sponsor
+
+This content was [addressed above](#basic-page-content).  Once published and populated with content, this should be added to the new menu for the current event year, typically as the first top-level item.
+
+## Sponsors
+
+This content was [addressed above](#basic-page-content).  Once published and populated with content, this should be added to the new menu for the current event year, typically as a child item of the Sponsor page (above).  
+
+With the appropriate URL alias set (as described above), this page will automatically be populated with several Views displays per configuration on the Block layout page.  These blocks should be something like "Core Sponsors," "Supporting Sponsors" and "In-Kind Sponsors."  Sponsors for the current event year should automatically appear here once they are created and assigned sponsorship levels.
+
+## News
+
+The News page for MidCamp.org is a simple Views page controlled at [`/admin/structure/views/view/news`](https://www.midcamp.org/admin/structure/views/view/news).  To create a new page for a new event year, simply duplicate the latest display and update the following settings:
+
+* Page Settings
+    * Path: `/YYYY/news`
+    * Menu: The newly created menu for the event year
+* Filter Criteria
+    * Content: Event: Set to the new `Event` taxonomy term for the given event year
+
+Once created, this will automatically populate with `Article` content tagged as `News` and including the relevant `Event` term
+
+## Organizers
+
+The Organizers page for MidCamp.org is a simple Views page controlled at [`/admin/structure/views/view/organizers`](https://www.midcamp.org/admin/structure/views/view/organizers).  To create a new page for a new event year, simply duplicate the latest display and update the following settings:
+
+* Display name: `YYYY Organizers`
+* Page Settings
+    * Path: `/YYYY/organizers`
+    * Menu: The newly created menu for the event year
+* Filter Criteria
+    * User: Organizer year: Set to the new `Event` taxonomy term for the given event year
+
+Once created, this will automatically display `User` entities who have been assigned the relevant `Event` term in `field_organizer_year`
+
+## Accepted Sessions
+
+Consistent with the two displays mentioned previously, this is controlled by Views pages configured at [`/admin/structure/views/view/sessions`](https://www.midcamp.org/admin/structure/views/view/sessions).  To create the new page for your event year, duplicate the latest display and update the following settings:
+
+* Display name: `Accepted YYYY`
+* Page Settings
+    * Path: `/YYYY/accepted-sessions`
+    * Menu: The newly created menu for the event year
+* Filter Criteria
+    * Content: Event: Set to the new `Event` taxonomy term for the given event year
