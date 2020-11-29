@@ -3,8 +3,8 @@ Each year, a combination of content entry, configuration updates and minor code 
 # Overview
 
 1. [Production content preparation](#production-content-preparation)
-1. Site information
-1. Homepage 
+1. [Site information](#site-information)
+1. [Homepage](#homepage)
 1. Menu
 1. Topic
 1. Pages/Content
@@ -22,6 +22,10 @@ Each year, a combination of content entry, configuration updates and minor code 
 The core content element of every event year on the site is the `event` taxonomy term corresponding with a given year.  
 
 From the [`/admin/structure/taxonomy/manage/event/overview` route](https://www.midcamp.org/admin/structure/taxonomy/manage/event/overview), create a new taxonomy term for your event year with a Name like `MidCamp 2021` and a URL alias like `/2021`.
+
+## Custom block content
+
+Create a custom block with a name like `MidCamp 2021` and enter some basic "coming soon" type text for now (or something much better than that).  Upon save, do not save the block to any region, just ensure it exists so it can be placed via config later.
 
 ## Basic page content
 
@@ -46,5 +50,20 @@ Additionally, it can be helpful create some Basic page content ahead of time dir
     * Title: `Schedule`
     * URL alias: `/YYYY/schedule`
 
-These may optionally be left unpublished, and each of these should be tagged with the appropriate `Event` taxonomy term via `field_event` to ensure appropriate contextual display.
+These may optionally be left unpublished, and each of these should be tagged with the appropriate `Event` taxonomy term via `field_event` to ensure appropriate contextual display.  If they are left unpublished, they do not even need to be populated with content at this point.
 
+With the above content in place, developers can import the production database to their local environments and begin working while content creators simultaneously can begin populating the site content.
+
+# Site information
+
+The site information config at [`/admin/config/system/site-information`](https://www.midcamp.org/admin/config/system/site-information) must be updated as follows:
+
+* Default front page: `/YYYY` (set this to the URL alias configured on the `Event` taxonomy term for the new event year).
+* Site name: `MidCamp YYYY`
+* Slogan: `Month DD - DD, YYYY` (i.e. `March 24th - 27st, 2021`)
+
+These content changes will be reflected in various places throughout the site, including the homepage branding block that users first see upon entering the site.
+
+# Homepage
+
+The changes to [site information](#site-information) performed above will result in your new event year displaying as the homepage.  Additional configuration will be required for the menu (see below).  
