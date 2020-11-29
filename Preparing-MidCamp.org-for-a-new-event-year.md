@@ -5,7 +5,7 @@ Each year, a combination of content entry, configuration updates and minor code 
 1. [Production content preparation](#production-content-preparation)
 1. [Site information](#site-information)
 1. [Homepage](#homepage)
-1. Menu
+1. [Menu](#menu)
 1. Topic
 1. Pages/Content
     1. About
@@ -66,4 +66,14 @@ These content changes will be reflected in various places throughout the site, i
 
 # Homepage
 
-The changes to [site information](#site-information) performed above will result in your new event year displaying as the homepage.  Additional configuration will be required for the menu (see below).  
+The changes to [site information](#site-information) performed above will result in your new event year displaying as the homepage.  Additional configuration will be required for the menu (see below).  Though content strategy isn't fixed, at the time of this writing the only other homepage-specific content in need of configuration changes is the placement of [custom block mentioned above](#custom-block-content).
+
+The old block should be moved from its placement on `<front>` to its dedicated path alias of `/YYYY`, while the new block should be updated to take its place.
+
+# Menu
+
+1. Create a menu for the new event year named like `Midcamp YYYY Navigation`
+1. Set the new menu to exist on all pages, save for those with `/YYYY` paths defined for previous years
+1. Update prior year's menu to only show on paths matching `/YYYY` for that given year
+1. Update `Basic page` content type to make this new menu available in "Menu settings"
+1. Modify the `.theme` file to include relevant theme suggestions via `THEME_theme_suggestions_HOOK_alter()`
