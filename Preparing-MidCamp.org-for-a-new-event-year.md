@@ -2,7 +2,7 @@ Each year, a combination of content entry, configuration updates and minor code 
 
 # Overview
 
-1. Production content preparation
+1. [Production content preparation](#production-content-preparation)
 1. Site information
 1. Homepage 
 1. Menu
