@@ -14,6 +14,7 @@ Each year, a combination of content entry, configuration updates and minor code 
     1. [News](#news)
     1. [Organizers](#organizers)
     1. [Accepted Sessions](#accepted-sessions)
+    1. [Custom code](#custom-code)
 
 # Production content preparation 
 
@@ -135,3 +136,26 @@ Consistent with the two displays mentioned previously, this is controlled by Vie
     * Menu: The newly created menu for the event year
 * Filter Criteria
     * Content: Event: Set to the new `Event` taxonomy term for the given event year
+
+## Custom Code
+
+There is some tragic code doing tragic things like hard-coding taxonomy term IDs to keep contextual Views arguments functioning where there otherwise are none.  An example of this is in `web/modules/custom/midcamp_utility/midcamp_utility.module`:
+
+```php
+/**
+ * Implements hook_views_pre_view().
+ */
+function midcamp_utility_views_pre_view(ViewExecutable $view, $display_id, array &$args) {
+  /*
+   * Ensure the Event Venue, Sponsors views get the correct argument when contextual filters not available.
+   * Set `$event_default` to the current active event term ID.
+   */
+  $event_default = '231';
+  $event_views = ['event_venue', 'event_sponsors'];
+  if (in_array($view->id(), $event_views)) {
+...
+        $view->setArguments([$tid]);
+...
+```
+
+There is also a similar instance in `midcamp_utility_entity_view_mode_alter()` in that same module.  Ensure these are updated to the current event year's term ID until this gets cleaned up and done a better way.
