@@ -158,4 +158,4 @@ function midcamp_utility_views_pre_view(ViewExecutable $view, $display_id, array
 ...
 ```
 
-There is also a similar instance in `midcamp_utility_entity_view_mode_alter()` in that same module.  Ensure these are updated to the current event year's term ID until this gets cleaned up and done a better way.
+There is also a similar instance in `midcamp_utility_entity_view_mode_alter()` in that same module.  This is targeting 2020 and 2021 term IDs since they are remote events and setting the view mode appropriately.  Ensure these are updated to the current event year's term ID until this gets cleaned up and done a better way.
