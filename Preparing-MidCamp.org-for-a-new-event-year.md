@@ -14,6 +14,7 @@ Each year, a combination of content entry, configuration updates and minor code 
     1. [News](#news)
     1. [Organizers](#organizers)
     1. [Accepted Sessions](#accepted-sessions)
+    1. [Jobs](#jobs)
     1. [Custom code](#custom-code)
 
 # Production content preparation 
@@ -136,6 +137,10 @@ Consistent with the two displays mentioned previously, this is controlled by Vie
     * Menu: The newly created menu for the event year
 * Filter Criteria
     * Content: Event: Set to the new `Event` taxonomy term for the given event year
+
+## Jobs
+
+The `Jobs` content type references `Sponsor` content tagged with the latest event year by way of `field_sponsor_company` and the View which filters its content: `sponsor_company_field_filter`.  This view must be updated to target the new event year's taxonomy term ID.
 
 ## Custom Code
 
