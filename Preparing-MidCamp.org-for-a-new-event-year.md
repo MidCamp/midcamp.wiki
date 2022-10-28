@@ -36,9 +36,6 @@ Additionally, it can be helpful create some Basic page content ahead of time dir
 * About 
     * Title: `About Midwest Drupal Camp YYYY (MidCamp)`
     * URL alias: `/YYYY/about`
-* Sponsor MidCamp
-    * Title: `Sponsor MidCamp`
-    * URL alias: `/YYYY/sponsor-midcamp`
 * Schedule
     * Title: `Schedule`
     * URL alias: `/YYYY/schedule`
