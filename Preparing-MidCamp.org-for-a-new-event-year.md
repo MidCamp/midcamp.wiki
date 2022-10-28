@@ -45,9 +45,6 @@ Additionally, it can be helpful create some Basic page content ahead of time dir
 * Sponsors
     * Title: `Sponsors`
     * URL alias: `/YYYY/sponsors`
-* Schedule
-    * Title: `Schedule`
-    * URL alias: `/YYYY/schedule`
 
 These may optionally be left unpublished, and each of these should be tagged with the appropriate `Event` taxonomy term via `field_event` to ensure appropriate contextual display.  If they are left unpublished, they do not even need to be populated with content at this point.
 
