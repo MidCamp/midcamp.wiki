@@ -16,6 +16,7 @@ Each year, a combination of content entry, configuration updates and minor code 
     1. [Accepted Sessions](#accepted-sessions)
     1. [Jobs](#jobs)
     1. [Custom code](#custom-code)
+1. [Session Submission](#session-submission)
 
 # Production content preparation 
 
@@ -158,3 +159,14 @@ function midcamp_utility_views_pre_view(ViewExecutable $view, $display_id, array
 ```
 
 There is also a similar instance in `midcamp_utility_entity_view_mode_alter()` in that same module.  This is targeting 2020 and 2021 term IDs since they are remote events and setting the view mode appropriately.  Ensure these are updated to the current event year's term ID until this gets cleaned up and done a better way.
+
+## Session Submission
+
+1. Clone the most recent "Submit a session" page
+    - Update the dates
+    - Re-add the link to `/node/add/topic`
+    - Review the content
+    - Save the page as unpublished for review.
+1. Update permissions to allow new users to register accounts on the site.
+1. Publish the page
+1. Update the redirect to `/submit-session` to `/YYYY/submit-session`
