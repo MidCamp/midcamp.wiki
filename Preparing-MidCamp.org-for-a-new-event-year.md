@@ -170,3 +170,4 @@ There is also a similar instance in `midcamp_utility_entity_view_mode_alter()` i
 1. Update permissions to allow new users to register accounts on the site.
 1. Publish the page
 1. Update the redirect to `/submit-session` to `/YYYY/submit-session`
+1. Go to `admin/structure/views/view/sessions/edit/user_sessions` and change the Event filter to the current year.
