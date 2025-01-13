@@ -167,7 +167,19 @@ There is also a similar instance in `midcamp_utility_entity_view_mode_alter()` i
     - Re-add the link to `/node/add/topic`
     - Review the content
     - Save the page as unpublished for review.
-1. Update permissions to allow new users to register accounts on the site.
+1. Update permissions 
+  - At `/admin/config/people/accounts`, set ` Who can register accounts?` to `Visitors`
+  - At `/admin/people/permissions`, set `Topic Proposal: Create new content` to `Anonymous Users`
 1. Publish the page
 1. Update the redirect to `/submit-session` to `/YYYY/submit-session`
 1. Go to `admin/structure/views/view/sessions/edit/user_sessions` and change the Event filter to the current year.
+
+### Closing Session Submission
+
+1. Edit the current year Event term to remove or change the “Submit a Session” call to action.
+1. Reset permissions
+  - At `/admin/config/people/accounts`, change `Who can register accounts?` to `admin only`
+  - At `/admin/people/permissions`, change `Topic Proposal: Create new content` to only `Content Editor` and `Administrator`
+1. Edit `/submit-session` 
+  - Update the content and remove the CTA button on the page
+  - Change the menu position to put it under `/schedule`
